@@ -31,7 +31,7 @@ toc: true
 
 ## 先说模型和这次怎么测
 
-[Qwen 官方模型卡](https://huggingface.co/Qwen/Qwen4-35B-A3B)给出的规格是 **35B 总参数、约 3B 激活参数**，支持文本、图像和视频输入，原生上下文为 1,048,576 tokens，权重以 Apache 2.0 发布。激活参数少不代表本地只要装下 3B 权重；真要部署，还得看量化方式、显存和实际要开的上下文长度。
+[Qwen 官方模型卡](https://huggingface.co/Qwen/Qwen4-35B-A3B)列出的规格是 **主体 35B 参数、约 3B 激活参数**，另有约 20B 的 n-gram 嵌入表和 2B 的 MTP 模块；模型支持文本、图像和视频输入，原生上下文为 1,048,576 tokens，权重以 Apache 2.0 发布。激活参数少不代表本地只要装下 3B 权重；真要部署，还得看量化方式、显存和实际要开的上下文长度。
 
 托管 API 的口径另算。[QwenCloud 文档](https://docs.qwencloud.com/models/qwen4-35b-a3b)列的是 100 万 tokens 上下文，视频里提到的 991K 输入和 128K 输出是**非思考模式**的单项上限，不能在同一个请求里同时用满。按 2026 年 12 月 4 日核对的[阿里云百炼定价](https://help.aliyun.com/en/model-studio/qwen4-35b-a3b)，中国（北京）常规输入为 **0.4 元/百万 tokens**，输出为 **2.4 元/百万 tokens**，命中的输入缓存是 **0.02 元/百万 tokens**。不同地区和计费项不能混着算。
 
