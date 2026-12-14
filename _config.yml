@@ -219,6 +219,12 @@ defaults:
       robots: "noindex, follow"
       sitemap: false
       search: false
+  # Standalone 3D demo shared by direct link for testing.
+  - scope:
+      path: "Human-to-Atom.html"
+    values:
+      sitemap: false
+      search: false
 
 footer:
   links:
